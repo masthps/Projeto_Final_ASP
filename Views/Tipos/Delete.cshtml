@@ -1,0 +1,20 @@
+@model Tipo
+@{
+    ViewData["Title"] = "Excluir Tipo";
+}
+
+<h1>Excluir Tipo</h1>
+
+<form asp-action="Delete" method="post">
+    <input asp-for="Id" type="hidden" />
+    <table>
+        <tr>
+            <td class="alinhar-direita">Descrição:</td>
+            <td>@Model.Descricao</td>
+        </tr>
+        <tr>
+            <td><a asp-action="Index">Voltar</a></td>
+            <td class="alinhar-direita"><input type="submit" value="Excluir" /></td>
+        </tr>
+    </table>
+</form>

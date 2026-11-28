@@ -1,0 +1,87 @@
+@model Cliente
+@{
+    ViewData["Title"] = "Novo Cliente";
+}
+
+<h1>Novo Cliente</h1>
+
+<form asp-action="Create" method="post">
+    <table>
+        <tr>
+            <td class="alinhar-direita">Nome:</td>
+            <td>
+                <input asp-for="Nome" size="20" maxlength="45" required />
+                <span asp-validation-for="Nome" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Sobrenome:</td>
+            <td>
+                <input asp-for="Sobrenome" size="20" maxlength="45" required />
+                <span asp-validation-for="Sobrenome" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Data de Nascimento:</td>
+            <td>
+                <input asp-for="DataNascimento" type="date" value="@Model.DataNascimento.ToString("yyyy-MM-dd")" required />
+                <span asp-validation-for="DataNascimento" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">CPF:</td>
+            <td>
+                <input asp-for="Cpf" size="14" maxlength="14" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" placeholder="999.999.999-99" required />
+                <span asp-validation-for="Cpf" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">E-mail:</td>
+            <td>
+                <input asp-for="Email" type="email" size="25" maxlength="60" required />
+                <span asp-validation-for="Email" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Logradouro:</td>
+            <td>
+                <input asp-for="Logradouro" size="25" maxlength="50" required />
+                <span asp-validation-for="Logradouro" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Número:</td>
+            <td>
+                <input asp-for="Numero" size="6" maxlength="6" required />
+                <span asp-validation-for="Numero" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Bairro:</td>
+            <td>
+                <input asp-for="Bairro" size="15" maxlength="30" required />
+                <span asp-validation-for="Bairro" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">CEP:</td>
+            <td>
+                <input asp-for="Cep" size="9" maxlength="9" pattern="\d{5}-\d{3}" placeholder="99999-999" required />
+                <span asp-validation-for="Cep" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Cidade:</td>
+            <td>
+                <select asp-for="CidadeId" asp-items="ViewBag.Cidades" required>
+                    <option value="">-- Selecione --</option>
+                </select>
+                <span asp-validation-for="CidadeId" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td><a asp-action="Index">Voltar</a></td>
+            <td class="alinhar-direita"><input type="submit" value="Salvar" /></td>
+        </tr>
+    </table>
+</form>

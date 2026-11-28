@@ -1,0 +1,40 @@
+@model IEnumerable<Cidade>
+@{
+    ViewData["Title"] = "Cidades Cadastradas";
+}
+
+<h1>Cidades Cadastradas</h1>
+
+<p>
+    <a asp-action="Create">Nova Cidade</a>
+</p>
+
+<table class="tabela-listagem">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nome</th>
+            <th>Estado</th>
+            <th>Alterar</th>
+            <th>Excluir</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cidade in Model)
+        {
+            <tr>
+                <td>@cidade.Id</td>
+                <td>@cidade.Nome</td>
+                <td>@cidade.Estado?.Sigla</td>
+                <td><a asp-action="Edit" asp-route-id="@cidade.Id">Alterar</a></td>
+                <td><a asp-action="Delete" asp-route-id="@cidade.Id">Excluir</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Create">Nova Cidade</a>
+</p>
+
+<p><a asp-controller="Home" asp-action="Index">Tela Principal</a></p>

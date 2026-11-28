@@ -1,0 +1,31 @@
+@model Cidade
+@{
+    ViewData["Title"] = "Nova Cidade";
+}
+
+<h1>Nova Cidade</h1>
+
+<form asp-action="Create" method="post">
+    <table>
+        <tr>
+            <td class="alinhar-direita">Nome:</td>
+            <td>
+                <input asp-for="Nome" size="25" maxlength="30" required />
+                <span asp-validation-for="Nome" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Estado:</td>
+            <td>
+                <select asp-for="EstadoId" asp-items="ViewBag.Estados" required>
+                    <option value="">-- Selecione --</option>
+                </select>
+                <span asp-validation-for="EstadoId" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td><a asp-action="Index">Voltar</a></td>
+            <td class="alinhar-direita"><input type="submit" value="Salvar" /></td>
+        </tr>
+    </table>
+</form>

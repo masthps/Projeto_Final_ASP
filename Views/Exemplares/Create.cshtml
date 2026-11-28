@@ -1,0 +1,30 @@
+@model Exemplar
+@{
+    ViewData["Title"] = "Novo Exemplar";
+}
+
+<h1>Novo Exemplar</h1>
+
+<form asp-action="Create" method="post">
+    <table>
+        <tr>
+            <td class="alinhar-direita">Mídia:</td>
+            <td>
+                <select asp-for="MidiaId" asp-items="ViewBag.Midias" required>
+                    <option value="">-- Selecione --</option>
+                </select>
+                <span asp-validation-for="MidiaId" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Disponível:</td>
+            <td>
+                <input asp-for="Disponivel" type="checkbox" />
+            </td>
+        </tr>
+        <tr>
+            <td><a asp-action="Index">Voltar</a></td>
+            <td class="alinhar-direita"><input type="submit" value="Salvar" /></td>
+        </tr>
+    </table>
+</form>

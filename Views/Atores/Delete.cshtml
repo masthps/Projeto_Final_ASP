@@ -1,0 +1,28 @@
+@model Ator
+@{
+    ViewData["Title"] = "Excluir Ator";
+}
+
+<h1>Excluir Ator</h1>
+
+<form asp-action="Delete" method="post">
+    <input asp-for="Id" type="hidden" />
+    <table>
+        <tr>
+            <td class="alinhar-direita">Nome:</td>
+            <td>@Model.Nome</td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Sobrenome:</td>
+            <td>@Model.Sobrenome</td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Data de Estreia:</td>
+            <td>@Model.DataEstreia.ToString("dd/MM/yyyy")</td>
+        </tr>
+        <tr>
+            <td><a asp-action="Index">Voltar</a></td>
+            <td class="alinhar-direita"><input type="submit" value="Excluir" /></td>
+        </tr>
+    </table>
+</form>

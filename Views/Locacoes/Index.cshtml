@@ -1,0 +1,66 @@
+@model IEnumerable<Locacao>
+@{
+    ViewData["Title"] = "Locações Realizadas";
+}
+
+<h1>Locações Realizadas</h1>
+
+<p>
+    <a asp-action="Create">Nova Locação</a>
+</p>
+
+<table class="tabela-listagem">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Cliente</th>
+            <th>Data Início</th>
+            <th>Data Fim</th>
+            <th>Qtd. Itens</th>
+            <th>Status</th>
+            <th>Detalhes</th>
+            <th>Devolver</th>
+            <th>Cancelar</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var locacao in Model)
+        {
+            <tr>
+                <td>@locacao.Id</td>
+                <td>@locacao.Cliente?.Nome @locacao.Cliente?.Sobrenome (@locacao.Cliente?.Cpf)</td>
+                <td>@locacao.DataInicio.ToString("dd/MM/yyyy")</td>
+                <td>@locacao.DataFim.ToString("dd/MM/yyyy")</td>
+                <td>@locacao.Itens.Count</td>
+                <td>@locacao.Status</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@locacao.Id">Detalhes</a>
+                </td>
+                <td>
+                    @if (!locacao.Cancelada && !locacao.Devolvida)
+                    {
+                        <form asp-action="Devolver" asp-route-id="@locacao.Id" method="post" class="form-inline"
+                              onsubmit="return confirm('Confirmar devolução dos exemplares desta locação?');">
+                            <button type="submit" class="btn-link">Devolver</button>
+                        </form>
+                    }
+                </td>
+                <td>
+                    @if (!locacao.Cancelada)
+                    {
+                        <form asp-action="Cancelar" asp-route-id="@locacao.Id" method="post" class="form-inline"
+                              onsubmit="return confirm('Deseja realmente cancelar esta locação?');">
+                            <button type="submit" class="btn-link">Cancelar</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Create">Nova Locação</a>
+</p>
+
+<p><a asp-controller="Home" asp-action="Index">Tela Principal</a></p>

@@ -1,0 +1,36 @@
+@model Cliente
+@{
+    ViewData["Title"] = "Excluir Cliente";
+}
+
+<h1>Excluir Cliente</h1>
+
+<form asp-action="Delete" method="post">
+    <input asp-for="Id" type="hidden" />
+    <table>
+        <tr>
+            <td class="alinhar-direita">Nome:</td>
+            <td>@Model.Nome @Model.Sobrenome</td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Data de Nascimento:</td>
+            <td>@Model.DataNascimento.ToString("dd/MM/yyyy")</td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">CPF:</td>
+            <td>@Model.Cpf</td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">E-mail:</td>
+            <td>@Model.Email</td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Endereço:</td>
+            <td>@Model.Logradouro, @Model.Numero - @Model.Bairro (CEP: @Model.Cep) - @Model.Cidade?.Nome/@Model.Cidade?.Estado?.Sigla</td>
+        </tr>
+        <tr>
+            <td><a asp-action="Index">Voltar</a></td>
+            <td class="alinhar-direita"><input type="submit" value="Excluir" /></td>
+        </tr>
+    </table>
+</form>

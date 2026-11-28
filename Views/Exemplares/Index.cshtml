@@ -1,0 +1,42 @@
+@model IEnumerable<Exemplar>
+@{
+    ViewData["Title"] = "Exemplares Cadastrados";
+}
+
+<h1>Exemplares Cadastrados</h1>
+
+<p>
+    <a asp-action="Create">Novo Exemplar</a>
+</p>
+
+<table class="tabela-listagem">
+    <thead>
+        <tr>
+            <th>Código Interno</th>
+            <th>Mídia</th>
+            <th>Tipo</th>
+            <th>Disponível</th>
+            <th>Alterar</th>
+            <th>Excluir</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var exemplar in Model)
+        {
+            <tr>
+                <td>@exemplar.CodigoInterno</td>
+                <td>@exemplar.Midia?.Titulo</td>
+                <td>@exemplar.Midia?.Tipo?.Descricao</td>
+                <td>@(exemplar.Disponivel ? "Sim" : "Não")</td>
+                <td><a asp-action="Edit" asp-route-id="@exemplar.CodigoInterno">Alterar</a></td>
+                <td><a asp-action="Delete" asp-route-id="@exemplar.CodigoInterno">Excluir</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Create">Novo Exemplar</a>
+</p>
+
+<p><a asp-controller="Home" asp-action="Index">Tela Principal</a></p>

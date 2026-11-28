@@ -1,0 +1,78 @@
+/* Estilos gerais */
+body {
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    background-color: #FFFFFF;
+}
+
+a {
+    color: #0484AE;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #000000;
+    text-decoration: underline;
+}
+
+.tabela-listagem {
+    background: #000000;
+}
+
+.tabela-listagem th {
+    background: #EEEEEE;
+    padding: 5px;
+}
+
+.tabela-listagem td {
+    background: #FFFFFF;
+    padding: 5px;
+}
+
+.alinhar-direita {
+    text-align: right;
+}
+
+#divErros {
+    font-weight: bold;
+    border: solid 2px #660000;
+    border-radius: 10px;
+    background-color: #ff3333;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.div-sucesso {
+    font-weight: bold;
+    border: solid 2px #006633;
+    border-radius: 10px;
+    background-color: #ccffdd;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.btn-link {
+    color: #0484AE;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-link:hover {
+    color: #000000;
+    text-decoration: underline;
+}
+
+.campo-erro {
+    color: #660000;
+    font-size: 12px;
+    display: block;
+}
+
+.form-inline {
+    display: inline;
+}

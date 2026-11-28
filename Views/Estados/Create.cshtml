@@ -1,0 +1,29 @@
+@model Estado
+@{
+    ViewData["Title"] = "Novo Estado";
+}
+
+<h1>Novo Estado</h1>
+
+<form asp-action="Create" method="post">
+    <table>
+        <tr>
+            <td class="alinhar-direita">Nome:</td>
+            <td>
+                <input asp-for="Nome" size="25" maxlength="30" required />
+                <span asp-validation-for="Nome" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Sigla:</td>
+            <td>
+                <input asp-for="Sigla" size="4" maxlength="2" required />
+                <span asp-validation-for="Sigla" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td><a asp-action="Index">Voltar</a></td>
+            <td class="alinhar-direita"><input type="submit" value="Salvar" /></td>
+        </tr>
+    </table>
+</form>

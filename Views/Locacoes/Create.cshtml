@@ -1,0 +1,103 @@
+@model NovaLocacaoViewModel
+@{
+    ViewData["Title"] = "Nova Locação";
+}
+
+<h1>Nova Locação</h1>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div id="divErros" asp-validation-summary="All"></div>
+}
+
+<form asp-action="Create" method="post">
+    <table>
+        <tr>
+            <td class="alinhar-direita">Cliente:</td>
+            <td>
+                <select asp-for="ClienteId" required>
+                    <option value="">-- Selecione --</option>
+                    @foreach (var cliente in Model.Clientes)
+                    {
+                        <option value="@cliente.Id">
+                            @cliente.Nome @cliente.Sobrenome (CPF: @cliente.Cpf)
+                        </option>
+                    }
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Data de Início:</td>
+            <td>
+                <input asp-for="DataInicio" type="date" value="@Model.DataInicio.ToString("yyyy-MM-dd")" required />
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Data de Devolução (Fim):</td>
+            <td>
+                <input asp-for="DataFim" type="date" value="@Model.DataFim.ToString("yyyy-MM-dd")" required />
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita" style="vertical-align: top;">Exemplares Disponíveis:</td>
+            <td>
+                @if (Model.ExemplaresDisponiveis.Count == 0)
+                {
+                    <p>Não há exemplares disponíveis no momento.</p>
+                }
+                else
+                {
+                    <table class="tabela-listagem">
+                        <thead>
+                            <tr>
+                                <th>Selecionar</th>
+                                <th>Cód.</th>
+                                <th>Título</th>
+                                <th>Tipo</th>
+                                <th>Valor Aluguel</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var ex in Model.ExemplaresDisponiveis)
+                            {
+                                var valor = ex.Midia?.ClassificacaoInterna?.ValorAluguel ?? 0m;
+                                var valorCentavos = (long)Math.Round(valor * 100m, MidpointRounding.AwayFromZero);
+                                var selecionado = Model.ExemplaresSelecionados.Contains(ex.CodigoInterno);
+
+                                <tr>
+                                    <td>
+                                        <input type="checkbox"
+                                               name="ExemplaresSelecionados"
+                                               value="@ex.CodigoInterno"
+                                               data-valor-centavos="@valorCentavos"
+                                               @(selecionado ? "checked" : null) />
+                                    </td>
+                                    <td>@ex.CodigoInterno</td>
+                                    <td>@ex.Midia?.Titulo</td>
+                                    <td>@ex.Midia?.Tipo?.Descricao</td>
+                                    <td>@valor.ToString("C")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita"><strong>Valor Total:</strong></td>
+            <td><strong id="valorTotal">R$ 0,00</strong></td>
+        </tr>
+        <tr>
+            <td>
+                <a asp-action="Index">Voltar</a>
+            </td>
+            <td class="alinhar-direita">
+                <input type="submit" value="Confirmar Locação" />
+            </td>
+        </tr>
+    </table>
+</form>
+
+@section Scripts {
+    <script src="~/js/locacao-novo.js" asp-append-version="true"></script>
+}

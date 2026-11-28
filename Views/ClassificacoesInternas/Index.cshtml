@@ -1,0 +1,40 @@
+@model IEnumerable<ClassificacaoInterna>
+@{
+    ViewData["Title"] = "Classificações Internas Cadastradas";
+}
+
+<h1>Classificações Internas Cadastradas</h1>
+
+<p>
+    <a asp-action="Create">Nova Classificação Interna</a>
+</p>
+
+<table class="tabela-listagem">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Descrição</th>
+            <th>Valor do Aluguel</th>
+            <th>Alterar</th>
+            <th>Excluir</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Descricao</td>
+                <td>@item.ValorAluguel.ToString("C")</td>
+                <td><a asp-action="Edit" asp-route-id="@item.Id">Alterar</a></td>
+                <td><a asp-action="Delete" asp-route-id="@item.Id">Excluir</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Create">Nova Classificação Interna</a>
+</p>
+
+<p><a asp-controller="Home" asp-action="Index">Tela Principal</a></p>

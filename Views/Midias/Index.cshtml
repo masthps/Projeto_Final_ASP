@@ -1,0 +1,56 @@
+@model IEnumerable<Midia>
+@{
+    ViewData["Title"] = "Mídias Cadastradas";
+}
+
+<h1>Mídias Cadastradas</h1>
+
+<p>
+    <a asp-action="Create">Nova Mídia</a>
+</p>
+
+<table class="tabela-listagem">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Título</th>
+            <th>Ano</th>
+            <th>Cód. Barras</th>
+            <th>Duração</th>
+            <th>Ator Principal</th>
+            <th>Ator Coadjuvante</th>
+            <th>Gênero</th>
+            <th>Class. Etária</th>
+            <th>Tipo</th>
+            <th>Class. Interna (Valor)</th>
+            <th>Alterar</th>
+            <th>Excluir</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var midia in Model)
+        {
+            <tr>
+                <td>@midia.Id</td>
+                <td>@midia.Titulo</td>
+                <td>@midia.AnoLancamento</td>
+                <td>@midia.CodigoBarras</td>
+                <td>@midia.DuracaoEmMinutos min</td>
+                <td>@midia.AtorPrincipal?.Nome @midia.AtorPrincipal?.Sobrenome</td>
+                <td>@midia.AtorCoadjuvante?.Nome @midia.AtorCoadjuvante?.Sobrenome</td>
+                <td>@midia.Genero?.Descricao</td>
+                <td>@midia.ClassificacaoEtaria?.Descricao</td>
+                <td>@midia.Tipo?.Descricao</td>
+                <td>@midia.ClassificacaoInterna?.Descricao (@midia.ClassificacaoInterna?.ValorAluguel.ToString("C"))</td>
+                <td><a asp-action="Edit" asp-route-id="@midia.Id">Alterar</a></td>
+                <td><a asp-action="Delete" asp-route-id="@midia.Id">Excluir</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Create">Nova Mídia</a>
+</p>
+
+<p><a asp-controller="Home" asp-action="Index">Tela Principal</a></p>

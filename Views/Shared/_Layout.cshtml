@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sistema para Locação de Mídias</title>
+    <link rel="stylesheet" href="~/css/estilos.css" asp-append-version="true" />
+</head>
+<body>
+    @if (TempData["Erro"] is string erro && !string.IsNullOrWhiteSpace(erro))
+    {
+        <div id="divErros">@erro</div>
+    }
+
+    @if (TempData["Sucesso"] is string sucesso && !string.IsNullOrWhiteSpace(sucesso))
+    {
+        <div class="div-sucesso">@sucesso</div>
+    }
+
+    @RenderBody()
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

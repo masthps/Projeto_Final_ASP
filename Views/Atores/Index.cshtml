@@ -1,0 +1,42 @@
+@model IEnumerable<Ator>
+@{
+    ViewData["Title"] = "Atores Cadastrados";
+}
+
+<h1>Atores Cadastrados</h1>
+
+<p>
+    <a asp-action="Create">Novo Ator</a>
+</p>
+
+<table class="tabela-listagem">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nome</th>
+            <th>Sobrenome</th>
+            <th>Data de Estreia</th>
+            <th>Alterar</th>
+            <th>Excluir</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ator in Model)
+        {
+            <tr>
+                <td>@ator.Id</td>
+                <td>@ator.Nome</td>
+                <td>@ator.Sobrenome</td>
+                <td>@ator.DataEstreia.ToString("dd/MM/yyyy")</td>
+                <td><a asp-action="Edit" asp-route-id="@ator.Id">Alterar</a></td>
+                <td><a asp-action="Delete" asp-route-id="@ator.Id">Excluir</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-action="Create">Novo Ator</a>
+</p>
+
+<p><a asp-controller="Home" asp-action="Index">Tela Principal</a></p>

@@ -1,0 +1,32 @@
+@using System.Globalization
+@model ClassificacaoInterna
+@{
+    ViewData["Title"] = "Nova Classificação Interna";
+}
+
+<h1>Nova Classificação Interna</h1>
+
+<form asp-action="Create" method="post">
+    <table>
+        <tr>
+            <td class="alinhar-direita">Descrição:</td>
+            <td>
+                <input asp-for="Descricao" size="25" maxlength="45" required />
+                <span asp-validation-for="Descricao" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Valor do Aluguel (R$):</td>
+            <td>
+                <input asp-for="ValorAluguel" type="number" step="0.01" min="0.01"
+                       value="@(Model.ValorAluguel > 0 ? Model.ValorAluguel.ToString("0.00", CultureInfo.InvariantCulture) : "")"
+                       required />
+                <span asp-validation-for="ValorAluguel" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td><a asp-action="Index">Voltar</a></td>
+            <td class="alinhar-direita"><input type="submit" value="Salvar" /></td>
+        </tr>
+    </table>
+</form>

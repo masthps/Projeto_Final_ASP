@@ -1,0 +1,98 @@
+@model Midia
+@{
+    ViewData["Title"] = "Alterar Mídia";
+}
+
+<h1>Alterar Mídia</h1>
+
+<form asp-action="Edit" method="post">
+    <input asp-for="Id" type="hidden" />
+    <table>
+        <tr>
+            <td class="alinhar-direita">Título:</td>
+            <td>
+                <input asp-for="Titulo" size="40" maxlength="100" required />
+                <span asp-validation-for="Titulo" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Ano de Lançamento:</td>
+            <td>
+                <input asp-for="AnoLancamento" type="number" min="1888" max="2100" required />
+                <span asp-validation-for="AnoLancamento" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Código de Barras:</td>
+            <td>
+                <input asp-for="CodigoBarras" size="15" maxlength="13" required />
+                <span asp-validation-for="CodigoBarras" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Duração (minutos):</td>
+            <td>
+                <input asp-for="DuracaoEmMinutos" type="number" min="1" required />
+                <span asp-validation-for="DuracaoEmMinutos" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Ator Principal:</td>
+            <td>
+                <select asp-for="AtorPrincipalId" asp-items="ViewBag.AtoresPrincipais" required>
+                    <option value="">-- Selecione --</option>
+                </select>
+                <span asp-validation-for="AtorPrincipalId" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Ator Coadjuvante:</td>
+            <td>
+                <select asp-for="AtorCoadjuvanteId" asp-items="ViewBag.AtoresCoadjuvantes" required>
+                    <option value="">-- Selecione --</option>
+                </select>
+                <span asp-validation-for="AtorCoadjuvanteId" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Gênero:</td>
+            <td>
+                <select asp-for="GeneroId" asp-items="ViewBag.Generos" required>
+                    <option value="">-- Selecione --</option>
+                </select>
+                <span asp-validation-for="GeneroId" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Classificação Etária:</td>
+            <td>
+                <select asp-for="ClassificacaoEtariaId" asp-items="ViewBag.ClassificacoesEtarias" required>
+                    <option value="">-- Selecione --</option>
+                </select>
+                <span asp-validation-for="ClassificacaoEtariaId" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Tipo:</td>
+            <td>
+                <select asp-for="TipoId" asp-items="ViewBag.Tipos" required>
+                    <option value="">-- Selecione --</option>
+                </select>
+                <span asp-validation-for="TipoId" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Classificação Interna:</td>
+            <td>
+                <select asp-for="ClassificacaoInternaId" asp-items="ViewBag.ClassificacoesInternas" required>
+                    <option value="">-- Selecione --</option>
+                </select>
+                <span asp-validation-for="ClassificacaoInternaId" class="campo-erro"></span>
+            </td>
+        </tr>
+        <tr>
+            <td><a asp-action="Index">Voltar</a></td>
+            <td class="alinhar-direita"><input type="submit" value="Alterar" /></td>
+        </tr>
+    </table>
+</form>

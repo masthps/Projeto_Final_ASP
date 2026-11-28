@@ -1,0 +1,28 @@
+@model Exemplar
+@{
+    ViewData["Title"] = "Excluir Exemplar";
+}
+
+<h1>Excluir Exemplar</h1>
+
+<form asp-action="Delete" method="post">
+    <input asp-for="CodigoInterno" type="hidden" />
+    <table>
+        <tr>
+            <td class="alinhar-direita">Código Interno:</td>
+            <td>@Model.CodigoInterno</td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Mídia:</td>
+            <td>@Model.Midia?.Titulo (@Model.Midia?.Tipo?.Descricao)</td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Disponível:</td>
+            <td>@(Model.Disponivel ? "Sim" : "Não")</td>
+        </tr>
+        <tr>
+            <td><a asp-action="Index">Voltar</a></td>
+            <td class="alinhar-direita"><input type="submit" value="Excluir" /></td>
+        </tr>
+    </table>
+</form>

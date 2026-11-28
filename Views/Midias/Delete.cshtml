@@ -1,0 +1,40 @@
+@model Midia
+@{
+    ViewData["Title"] = "Excluir Mídia";
+}
+
+<h1>Excluir Mídia</h1>
+
+<form asp-action="Delete" method="post">
+    <input asp-for="Id" type="hidden" />
+    <table>
+        <tr>
+            <td class="alinhar-direita">Título:</td>
+            <td>@Model.Titulo</td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Ano de Lançamento:</td>
+            <td>@Model.AnoLancamento</td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Código de Barras:</td>
+            <td>@Model.CodigoBarras</td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Duração:</td>
+            <td>@Model.DuracaoEmMinutos min</td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Tipo / Gênero:</td>
+            <td>@Model.Tipo?.Descricao / @Model.Genero?.Descricao</td>
+        </tr>
+        <tr>
+            <td class="alinhar-direita">Classificação Interna:</td>
+            <td>@Model.ClassificacaoInterna?.Descricao (@Model.ClassificacaoInterna?.ValorAluguel.ToString("C"))</td>
+        </tr>
+        <tr>
+            <td><a asp-action="Index">Voltar</a></td>
+            <td class="alinhar-direita"><input type="submit" value="Excluir" /></td>
+        </tr>
+    </table>
+</form>

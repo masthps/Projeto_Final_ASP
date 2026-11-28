@@ -1,0 +1,58 @@
+@model Locacao
+@{
+    ViewData["Title"] = "Detalhes da Locação";
+    var total = Model.Itens.Sum(i => i.Valor);
+}
+
+<h1>Detalhes da Locação #@Model.Id</h1>
+
+<table>
+    <tr>
+        <td class="alinhar-direita"><strong>Cliente:</strong></td>
+        <td>@Model.Cliente?.Nome @Model.Cliente?.Sobrenome (@Model.Cliente?.Cpf)</td>
+    </tr>
+    <tr>
+        <td class="alinhar-direita"><strong>Data de Início:</strong></td>
+        <td>@Model.DataInicio.ToString("dd/MM/yyyy")</td>
+    </tr>
+    <tr>
+        <td class="alinhar-direita"><strong>Data de Fim:</strong></td>
+        <td>@Model.DataFim.ToString("dd/MM/yyyy")</td>
+    </tr>
+    <tr>
+        <td class="alinhar-direita"><strong>Status:</strong></td>
+        <td>@Model.Status</td>
+    </tr>
+</table>
+
+<h2>Itens Locados</h2>
+
+<table class="tabela-listagem">
+    <thead>
+        <tr>
+            <th>Cód. Exemplar</th>
+            <th>Título da Mídia</th>
+            <th>Tipo</th>
+            <th>Valor Cobrado</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Itens)
+        {
+            <tr>
+                <td>@item.ExemplarCodigoInterno</td>
+                <td>@item.Exemplar?.Midia?.Titulo</td>
+                <td>@item.Exemplar?.Midia?.Tipo?.Descricao</td>
+                <td>@item.Valor.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <strong>Total da Locação: @total.ToString("C")</strong>
+</p>
+
+<p>
+    <a asp-action="Index">Voltar</a>
+</p>

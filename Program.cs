@@ -17,8 +17,13 @@ builder.Services.AddControllersWithViews(options =>
     options.ModelMetadataDetailsProviders.Add(new KeepEmptyStringsMetadataProvider());
 });
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' não configurada.");
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "Connection string 'DefaultConnection' não configurada. " +
+        "Configure em appsettings.Development.json, dotnet user-secrets ou na variável de ambiente ConnectionStrings__DefaultConnection.");
+}
 
 builder.Services.AddDbContext<LocacaoMidiasContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));

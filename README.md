@@ -1,50 +1,77 @@
-# Sistema para Locação de Mídias (C# ASP.NET Core MVC)
+# Sistema para Locação de Mídias
 
-Projeto web em **C# com ASP.NET Core 8 MVC**, **Entity Framework Core 8** e **MariaDB**.
+Projeto web em **C# (ASP.NET Core 8 MVC)** com **MariaDB**.
 
----
-
-## 1. Banco de Dados e Configuração Local
-
-Antes de executar a aplicação pela primeira vez:
-
-1. Abra o **XAMPP Control Panel** e clique em **Start** na linha do **MySQL**.
+> **Importante:** este projeto é em **C#**, portanto **não usa NetBeans** e **não usa o Apache (`htdocs`) do XAMPP**.
 
 ---
 
-## 2. Como executar sem IDE (direto pelo Terminal)
+## O que você precisa ter instalado
 
-1. Abra o **PowerShell** na pasta `LocacaoMidiasASP/` (onde ficam `LocacaoMidias.csproj` e `LocacaoMidiasASP.sln`):
+1. **.NET 8 SDK**: https://dotnet.microsoft.com/pt-br/download/dotnet/8.0 *(baixe o instalador ".NET 8.0 SDK" para Windows x64)*.
+2. **MariaDB ou MySQL** (pode ser o **XAMPP** ou o **MariaDB** instalado direto no Windows).
 
+Para conferir se o .NET 8 está pronto no seu PC, abra o terminal e rode:
 ```powershell
-cd LocacaoMidiasASP
+dotnet --list-sdks
 ```
-
-2. Execute a aplicação:
-
-```powershell
-dotnet run
-```
-
-> Requer o **.NET 8 SDK**. Para conferir, rode `dotnet --list-sdks` (deve listar `8.0.x`). Se não listar, instale o SDK em https://dotnet.microsoft.com/pt-br/download/dotnet/8.0.
-
-3. Quando aparecer `Now listening on: http://localhost:5000`, abra o endereço no navegador.
-4. Para encerrar o servidor, pressione `Ctrl + C` no terminal.
+Se aparecer `8.0.xxx`, está tudo certo.
 
 ---
 
-## 3. Como executar no VS Code ou Visual Studio / Rider
+## Passo 1: Ligar o Banco de Dados
 
-### VS Code
-1. Instale o **.NET 8 SDK (Windows x64)** pelo site oficial da Microsoft, caso ainda não tenha.
-2. Abra o **VS Code** e selecione **File → Open Folder...**, escolhendo a pasta **`LocacaoMidiasASP`**.
-3. Na aba **Extensions**, instale a extensão **C# Dev Kit** (Microsoft).
-4. Para executar:
-   - **Pela extensão (com depuração):** pressione **`F5`** e selecione **C#** → **Default Configuration (`LocacaoMidias`)**.
-   - **Ou pelo terminal integrado (``Ctrl + ` ``):** rode `dotnet run` (seção 2).
+Faça **apenas uma** das opções abaixo:
 
-### Visual Studio / JetBrains Rider
-- Abra diretamente o arquivo de solução **`LocacaoMidiasASP.sln`** e execute o projeto.
+- **Se você usa XAMPP:** abra o **XAMPP Control Panel** e clique em **Start** somente na linha **MySQL** *(não ligue o Apache)*.
+- **Se você já tem MariaDB/MySQL rodando no Windows:** não precisa abrir o XAMPP (se tentar abrir o MySQL do XAMPP com o outro rodando, ele vai dar erro de porta ocupada).
+
+> Na primeira vez que o projeto rodar, ele cria o banco `locacao_midias` e os dados de exemplo automaticamente.
 
 ---
 
+## Passo 2: Inicializar o Projeto
+
+Escolha **uma** das 3 formas abaixo para rodar:
+
+### Opção 1: Pelo Terminal (mais rápida)
+1. Abra o **PowerShell** (ou CMD) e entre na pasta do projeto:
+   ```powershell
+   cd caminho\para\LocacaoMidiasASP
+   ```
+2. Execute:
+   ```powershell
+   dotnet run
+   ```
+3. Quando aparecer `Now listening on: http://localhost:5000`, abra esse link no navegador.
+4. Para parar o sistema, pressione `Ctrl + C` no terminal.
+
+---
+
+### Opção 2: Pelo VS Code
+1. Abra o **VS Code**.
+2. Clique em **File → Open Folder...** e selecione a pasta **`LocacaoMidiasASP`**.
+3. Instale a extensão **C# Dev Kit** (da Microsoft) na aba de extensões (`Ctrl + Shift + X`).
+4. Inicie o projeto de um dos dois jeitos:
+   - Aperte **`F5`** e selecione **C#** → **Default Configuration (`LocacaoMidias`)**.
+   - **Ou** abra o terminal do VS Code (``Ctrl + ` ``) e rode `dotnet run`.
+5. Abra **`http://localhost:5000`** no navegador.
+
+---
+
+### Opção 3: Pelo Visual Studio 2022
+1. Dê um duplo clique no arquivo **`LocacaoMidiasASP.sln`** (ou abra pelo Visual Studio).
+2. Clique no botão verde **Executar (▶)** ou aperte **`F5`**.
+3. Abra **`http://localhost:5000`** no navegador (se o Visual Studio não abrir sozinho).
+
+---
+
+## Se der algum erro ao iniciar
+
+- **Erro de senha no banco:** o projeto já tenta conectar automaticamente sem senha (XAMPP) e com a senha `1234`. Se o seu banco usar outra senha:
+  1. Copie o arquivo `appsettings.Development.example.json` e renomeie a cópia para `appsettings.Development.json`.
+  2. Abra `appsettings.Development.json` e coloque sua senha em `Password=SUA_SENHA;`.
+- **Porta 5000 ocupada:** rode usando outra porta pelo terminal:
+  ```powershell
+  dotnet run --urls http://localhost:5050
+  ```
